@@ -166,6 +166,74 @@ header{padding:44px 24px 0;text-align:center}
 .health-alert{font-size:11px;padding:2px 7px;border-radius:4px;font-weight:600;flex-shrink:0}
 .ha-warn{background:rgba(240,112,112,.15);color:var(--red);border:1px solid rgba(240,112,112,.3)}
 .ha-ok{background:rgba(114,212,164,.15);color:var(--green);border:1px solid rgba(114,212,164,.3)}
+
+/* ── GUIDE VIEW ── */
+.guide-wrap{padding:0 14px}
+
+/* Countdown banner */
+.countdown-banner{
+  background:linear-gradient(135deg,rgba(232,149,74,.15),rgba(106,180,245,.1));
+  border:1px solid rgba(232,149,74,.3);
+  border-radius:var(--r);
+  padding:16px 16px 14px;
+  margin-bottom:14px;
+  text-align:center;
+}
+.cd-title{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+.cd-days{font-family:'Playfair Display',serif;font-size:52px;font-weight:900;line-height:1;color:#fff}
+.cd-sub{font-size:12px;color:var(--dim);margin-top:4px}
+.cd-date{font-size:11px;color:var(--amber);font-weight:600;margin-top:6px;letter-spacing:.5px}
+
+/* Progress ring */
+.cd-ring-wrap{display:flex;justify-content:center;margin:10px 0 4px}
+svg.ring{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:6}
+.ring-fill{fill:none;stroke:url(#rg);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+
+/* Section headers */
+.g-sec{margin-bottom:14px}
+.g-sec-hd{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--faint);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.g-sec-hd::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* Baseline card */
+.baseline-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:8px}
+.bc-title{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.bc-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+.bc-row{display:flex;flex-direction:column;gap:1px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.bc-row:last-child{border-bottom:none}
+.bc-lbl{font-size:10px;color:var(--faint);letter-spacing:.5px}
+.bc-val{font-size:13px;font-weight:600}
+.bc-val.warn{color:var(--red)}
+.bc-val.caution{color:var(--amber)}
+.bc-val.ok{color:var(--green)}
+
+/* Target card */
+.target-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:8px}
+.tc-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.tc-icon{font-size:18px}
+.tc-name{font-size:13px;font-weight:700;flex:1}
+.tc-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:rgba(232,149,74,.12);color:var(--amber);border:1px solid rgba(232,149,74,.25)}
+.tc-rows{display:flex;flex-direction:column;gap:0}
+.tc-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px}
+.tc-row:last-child{border-bottom:none}
+.tc-metric{color:var(--dim)}
+.tc-now{color:var(--faint);font-weight:500;text-align:right}
+.tc-tgt{color:var(--amber);font-weight:700;text-align:right}
+.arrow{color:var(--faint);font-size:10px}
+
+/* Methodology cards */
+.method-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:8px}
+.mc-hd{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.mc-body{font-size:12px;color:var(--dim);line-height:1.65}
+.mc-body strong{color:rgba(255,255,255,.8);font-weight:600}
+.chain-box{background:rgba(232,149,74,.06);border:1px solid rgba(232,149,74,.2);border-radius:9px;padding:10px 13px;margin-top:8px;font-size:12px;color:var(--amber);font-weight:500;line-height:1.6;letter-spacing:.2px}
+.research-tag{display:inline-block;background:rgba(106,180,245,.08);border:1px solid rgba(106,180,245,.2);border-radius:4px;font-size:10px;color:var(--blue);padding:1px 6px;margin:3px 2px 0;font-weight:600}
+
+/* Pillar method row */
+.pm-row{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.pm-row:last-child{border-bottom:none}
+.pm-row-hd{font-size:12px;font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.pm-row-body{font-size:11px;color:var(--dim);line-height:1.6;padding-left:20px}
 </style>
 </head>
 <body>
@@ -179,6 +247,7 @@ header{padding:44px 24px 0;text-align:center}
   <button class="tab on" onclick="switchTab('log')">📋 Log</button>
   <button class="tab" onclick="switchTab('history')">📅 History</button>
   <button class="tab" onclick="switchTab('insights')">✦ Insights</button>
+  <button class="tab" onclick="switchTab('guide')">🎯 Guide</button>
 </div>
 
 <div class="view on" id="vlog">
@@ -215,6 +284,208 @@ header{padding:44px 24px 0;text-align:center}
   <div class="ig" id="insGrid"></div>
   <div class="tw" id="trendWrap"></div>
   <div style="height:20px"></div>
+</div>
+
+
+<div class="view" id="vguide">
+  <div style="height:14px"></div>
+  <div class="guide-wrap">
+
+    <!-- COUNTDOWN BANNER -->
+    <div class="countdown-banner">
+      <div class="cd-title">Mission: Turn 41 Strong</div>
+      <div class="cd-ring-wrap">
+        <svg class="ring" width="90" height="90" viewBox="0 0 90 90">
+          <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6ab4f5"/>
+            <stop offset="100%" stop-color="#e8954a"/>
+          </linearGradient></defs>
+          <circle class="ring-bg" cx="45" cy="45" r="38"/>
+          <circle class="ring-fill" id="cdRing" cx="45" cy="45" r="38"
+            stroke-dasharray="238.76" stroke-dashoffset="238.76"/>
+        </svg>
+      </div>
+      <div class="cd-days" id="cdDays">—</div>
+      <div class="cd-sub">days until July 15, 2026</div>
+      <div class="cd-date" id="cdPct">calculating...</div>
+    </div>
+
+    <!-- YOUR BASELINES -->
+    <div class="g-sec">
+      <div class="g-sec-hd">Your Starting Point</div>
+
+      <div class="baseline-card">
+        <div class="bc-title">📊 Physical Baseline</div>
+        <div class="bc-grid">
+          <div class="bc-row"><span class="bc-lbl">Age</span><span class="bc-val ok">40</span></div>
+          <div class="bc-row"><span class="bc-lbl">Height</span><span class="bc-val ok">6'1" · 185cm</span></div>
+          <div class="bc-row"><span class="bc-lbl">Weight</span><span class="bc-val warn">103 kg</span></div>
+          <div class="bc-row"><span class="bc-lbl">BMI</span><span class="bc-val warn">30.1 · Obese I</span></div>
+          <div class="bc-row"><span class="bc-lbl">Waist (est.)</span><span class="bc-val warn">~104 cm</span></div>
+          <div class="bc-row"><span class="bc-lbl">Waist/Ht ratio</span><span class="bc-val warn">0.56 · High</span></div>
+          <div class="bc-row"><span class="bc-lbl">Sleep</span><span class="bc-val warn">~6hrs · Irregular</span></div>
+          <div class="bc-row"><span class="bc-lbl">Exercise</span><span class="bc-val warn">Very light</span></div>
+        </div>
+      </div>
+
+      <div class="baseline-card">
+        <div class="bc-title">⚕️ Risk Profile</div>
+        <div class="bc-grid">
+          <div class="bc-row"><span class="bc-lbl">Obesity risk</span><span class="bc-val warn">Predisposed + Active</span></div>
+          <div class="bc-row"><span class="bc-lbl">Diabetes risk</span><span class="bc-val warn">Predisposed + Sleep↓</span></div>
+          <div class="bc-row"><span class="bc-lbl">Hypertension</span><span class="bc-val warn">Predisposed + Stress↑</span></div>
+          <div class="bc-row"><span class="bc-lbl">Mental load</span><span class="bc-val warn">High — job search</span></div>
+          <div class="bc-row"><span class="bc-lbl">Diet</span><span class="bc-val caution">Vegetarian · Mixed</span></div>
+          <div class="bc-row"><span class="bc-lbl">Income</span><span class="bc-val warn">None currently</span></div>
+        </div>
+      </div>
+
+      <div class="method-card">
+        <div class="mc-hd">⚡ The Critical Chain</div>
+        <div class="mc-body">Your three predispositions are not independent — they operate as one cascade. The linchpin is <strong>visceral fat</strong>, which drives insulin resistance, which raises blood pressure, which worsens sleep, which increases cortisol, which drives fat storage.</div>
+        <div class="chain-box">
+          Sleep deficit → Cortisol spike → Fat storage → Insulin resistance → Blood pressure rise → Worse sleep
+        </div>
+        <div class="mc-body" style="margin-top:8px">Breaking the chain at <strong>sleep</strong> has the highest downstream leverage. A randomised trial found that extending nightly sleep by 1.2 hours led to a spontaneous 270 kcal/day reduction in food intake and measurable weight loss — with no diet changes.</div>
+      </div>
+    </div>
+
+    <!-- JULY 15 TARGETS -->
+    <div class="g-sec">
+      <div class="g-sec-hd">July 15 Targets · Your 41st Birthday</div>
+
+      <div class="target-card">
+        <div class="tc-hd"><span class="tc-icon">🏥</span><span class="tc-name">Health</span><span class="tc-badge">PRIORITY #1</span></div>
+        <div class="tc-rows">
+          <div class="tc-row"><span class="tc-metric">Weight</span><span class="tc-now">103 kg</span><span class="tc-tgt">→ 97 kg</span></div>
+          <div class="tc-row"><span class="tc-metric">Waist</span><span class="tc-now">~104 cm</span><span class="tc-tgt">→ &lt;98 cm</span></div>
+          <div class="tc-row"><span class="tc-metric">Sleep (avg)</span><span class="tc-now">~6 hrs</span><span class="tc-tgt">→ 7.5 hrs</span></div>
+          <div class="tc-row"><span class="tc-metric">Steps (avg)</span><span class="tc-now">~2–3k</span><span class="tc-tgt">→ 8k/day</span></div>
+          <div class="tc-row"><span class="tc-metric">Systolic BP</span><span class="tc-now">unknown</span><span class="tc-tgt">→ &lt;130 mmHg</span></div>
+          <div class="tc-row"><span class="tc-metric">Home meals</span><span class="tc-now">~50%</span><span class="tc-tgt">→ 70%+ days</span></div>
+          <div class="tc-row"><span class="tc-metric">Fasting window</span><span class="tc-now">none</span><span class="tc-tgt">→ 13–14 hrs</span></div>
+          <div class="tc-row"><span class="tc-metric">Active mins/wk</span><span class="tc-now">~30 min</span><span class="tc-tgt">→ 150 min</span></div>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <div class="tc-hd"><span class="tc-icon">☮️</span><span class="tc-name">Peace</span></div>
+        <div class="tc-rows">
+          <div class="tc-row"><span class="tc-metric">Avg daily stress</span><span class="tc-now">~7/10</span><span class="tc-tgt">→ ≤5/10</span></div>
+          <div class="tc-row"><span class="tc-metric">Decompression</span><span class="tc-now">~0 days</span><span class="tc-tgt">→ 5+ days/wk</span></div>
+          <div class="tc-row"><span class="tc-metric">Rumination</span><span class="tc-now">~2–3 hrs</span><span class="tc-tgt">→ &lt;1 hr/day</span></div>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <div class="tc-hd"><span class="tc-icon">🌿</span><span class="tc-name">Calm</span></div>
+        <div class="tc-rows">
+          <div class="tc-row"><span class="tc-metric">Mindful mins/day</span><span class="tc-now">0</span><span class="tc-tgt">→ 15 min</span></div>
+          <div class="tc-row"><span class="tc-metric">Screen time</span><span class="tc-now">~4–5 hrs</span><span class="tc-tgt">→ &lt;2.5 hrs</span></div>
+          <div class="tc-row"><span class="tc-metric">Daily outdoors</span><span class="tc-now">~0 min</span><span class="tc-tgt">→ 30+ min</span></div>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <div class="tc-hd"><span class="tc-icon">✨</span><span class="tc-name">Happiness</span></div>
+        <div class="tc-rows">
+          <div class="tc-row"><span class="tc-metric">Morning mood avg</span><span class="tc-now">~4/10</span><span class="tc-tgt">→ 6.5+/10</span></div>
+          <div class="tc-row"><span class="tc-metric">Social contact</span><span class="tc-now">irregular</span><span class="tc-tgt">→ daily</span></div>
+          <div class="tc-row"><span class="tc-metric">Weekly anticipation</span><span class="tc-now">low</span><span class="tc-tgt">→ always YES</span></div>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <div class="tc-hd"><span class="tc-icon">🎯</span><span class="tc-name">Meaning</span></div>
+        <div class="tc-rows">
+          <div class="tc-row"><span class="tc-metric">Job apps (total)</span><span class="tc-now">0</span><span class="tc-tgt">→ 40+ by Jul 15</span></div>
+          <div class="tc-row"><span class="tc-metric">Interviews in pipeline</span><span class="tc-now">0</span><span class="tc-tgt">→ 3+ active</span></div>
+          <div class="tc-row"><span class="tc-metric">Purposeful hrs/day</span><span class="tc-now">~1–2</span><span class="tc-tgt">→ 4+</span></div>
+          <div class="tc-row"><span class="tc-metric">Weekly purpose score</span><span class="tc-now">~3/10</span><span class="tc-tgt">→ 7+/10</span></div>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <div class="tc-hd"><span class="tc-icon">👨‍👩‍👧</span><span class="tc-name">Family</span></div>
+        <div class="tc-rows">
+          <div class="tc-row"><span class="tc-metric">Quality time/day</span><span class="tc-now">~20 min</span><span class="tc-tgt">→ 60+ min</span></div>
+          <div class="tc-row"><span class="tc-metric">Relationship score</span><span class="tc-now">~5/10</span><span class="tc-tgt">→ 8+/10</span></div>
+          <div class="tc-row"><span class="tc-metric">Shared activity/wk</span><span class="tc-now">irregular</span><span class="tc-tgt">→ every week</span></div>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <div class="tc-hd"><span class="tc-icon">📈</span><span class="tc-name">Growth</span></div>
+        <div class="tc-rows">
+          <div class="tc-row"><span class="tc-metric">Deep work hrs/day</span><span class="tc-now">~1</span><span class="tc-tgt">→ 3+</span></div>
+          <div class="tc-row"><span class="tc-metric">Courses completed</span><span class="tc-now">0</span><span class="tc-tgt">→ 2+ by Jul 15</span></div>
+          <div class="tc-row"><span class="tc-metric">Career assets built</span><span class="tc-now">0</span><span class="tc-tgt">→ weekly</span></div>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <div class="tc-hd"><span class="tc-icon">💎</span><span class="tc-name">Wealth</span></div>
+        <div class="tc-rows">
+          <div class="tc-row"><span class="tc-metric">Daily spend logged</span><span class="tc-now">never</span><span class="tc-tgt">→ every day</span></div>
+          <div class="tc-row"><span class="tc-metric">Inc-gen actions/wk</span><span class="tc-now">~1</span><span class="tc-tgt">→ 5+/week</span></div>
+          <div class="tc-row"><span class="tc-metric">Fin anxiety</span><span class="tc-now">~8/10</span><span class="tc-tgt">→ &lt;5/10</span></div>
+          <div class="tc-row"><span class="tc-metric">Job offer received</span><span class="tc-now">none</span><span class="tc-tgt">→ YES 🎯</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- METHODOLOGY -->
+    <div class="g-sec">
+      <div class="g-sec-hd">Methodology</div>
+
+      <div class="method-card">
+        <div class="mc-hd">📐 How Scores Are Computed</div>
+        <div class="mc-body">
+          <strong>Planned score</strong> is your intention for the day — set it as a 1–10 signal of how well you aim to perform across all pillars.<br><br>
+          <strong>Actual score</strong> is auto-calculated from your sub-metric inputs. Each metric is normalised (0–1) against its research-based target or optimal range, then averaged into a 1–10 pillar score. You never manually set your actual — it emerges from what you log.<br><br>
+          <strong>The gap</strong> between Planned and Actual is your most valuable signal. A consistently negative gap in one pillar reveals where your intentions and execution are misaligned.
+        </div>
+      </div>
+
+      <div class="method-card">
+        <div class="mc-hd">🔬 Research Basis Per Pillar</div>
+        <div class="pm-row">
+          <div class="pm-row-hd">🏥 Health</div>
+          <div class="pm-row-body">Waist-to-height ratio (&lt;0.5) is a stronger hypertension predictor than BMI. Sleep under 6h triples impaired fasting glucose risk vs 8h sleepers. Time-restricted eating (13–14h fast) reduces insulin resistance independent of calories. 7,000+ steps/day measurably reduces all-cause mortality in sedentary adults.
+            <br><span class="research-tag">Frontiers Endocrinology 2025</span><span class="research-tag">NIH Sleep Meta-Analysis</span><span class="research-tag">JMIR Hypertension 2024</span>
+          </div>
+        </div>
+        <div class="pm-row">
+          <div class="pm-row-hd">☮️ Peace + 🌿 Calm</div>
+          <div class="pm-row-body">Unemployment uncertainty produces higher cortisol than unemployment itself. Chronic stress is a direct pathway to T2D, hypertension and CVD — not metaphorical, biochemical. Rumination time is the single most tractable daily lever.
+            <br><span class="research-tag">Nature Scientific Reports 2022</span><span class="research-tag">Frontiers Public Health 2024</span>
+          </div>
+        </div>
+        <div class="pm-row">
+          <div class="pm-row-hd">✨ Happiness + 🎯 Meaning</div>
+          <div class="pm-row-body">Positive affect independently lowers inflammatory markers and improves metabolic outcomes. The "one good thing" practice has 4-week longitudinal evidence for mood lift. Loss of work identity is a primary driver of depression in long-term unemployment — Meaning tracking counteracts the drift.
+            <br><span class="research-tag">Positive Psychology Journal</span><span class="research-tag">PMC 2024 Unemployment Study</span>
+          </div>
+        </div>
+        <div class="pm-row">
+          <div class="pm-row-hd">👨‍👩‍👧 Family + 📈 Growth + 💎 Wealth</div>
+          <div class="pm-row-body">Strong family connection is the most robustly evidenced buffer against unemployment's mental health effects. Deep work (vs shallow busyness) is the unit of career recovery. Spend logging alone reduces expenditure by ~15% — no willpower required, pure awareness effect.
+            <br><span class="research-tag">Harvard Longevity Study</span><span class="research-tag">Cal Newport, Deep Work</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="method-card">
+        <div class="mc-hd">📅 Daily vs Weekly Cadence</div>
+        <div class="mc-body">
+          <strong>Daily metrics</strong> are fast-moving signals — mood, stress, sleep, spend, steps. These change day to day and need daily capture to be meaningful.<br><br>
+          <strong>Weekly metrics</strong> are slower-moving: weight, waist, active minutes, pipeline count, relationship score. Log these on your chosen weekly review day (Sunday works well). They'll appear in the weekly section of each pillar card regardless of which day you open the app.
+        </div>
+      </div>
+
+    </div>
+    <div style="height:10px"></div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -609,12 +880,35 @@ function showToast(msg) {
 // TABS
 // ═══════════════════════════════════
 function switchTab(t) {
-  document.querySelectorAll('.tab').forEach((b,i) => b.classList.toggle('on', ['log','history','insights'][i] === t));
+  document.querySelectorAll('.tab').forEach((b,i) => b.classList.toggle('on', ['log','history','insights','guide'][i] === t));
   document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
   document.getElementById('v'+t).classList.add('on');
   if (t === 'history') renderHistory();
   if (t === 'insights') renderInsights();
   if (t === 'log') drawRadar();
+  if (t === 'guide') renderCountdown();
+}
+
+function renderCountdown() {
+  const TARGET = new Date('2026-07-15T00:00:00');
+  const START  = new Date('2026-05-23T00:00:00'); // journey start
+  const now    = new Date();
+  const msLeft = TARGET - now;
+  const totalMs = TARGET - START;
+  const daysLeft = Math.max(0, Math.ceil(msLeft / 86400000));
+  const pct = Math.min(1, Math.max(0, 1 - msLeft / totalMs));
+
+  const daysEl = document.getElementById('cdDays');
+  const pctEl  = document.getElementById('cdPct');
+  const ring   = document.getElementById('cdRing');
+  if (!daysEl) return;
+
+  daysEl.textContent = daysLeft;
+  pctEl.textContent  = `${(pct*100).toFixed(0)}% of the journey complete · July 15, 2026`;
+
+  // Ring: circumference 238.76
+  const C = 238.76;
+  ring.style.strokeDashoffset = (C - pct * C).toFixed(2);
 }
 
 // ═══════════════════════════════════
